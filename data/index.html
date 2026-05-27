@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Controle Braço Robotico</title>
+    <script type="text/javascript" src="/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        background-color: beige;
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      p {
+        font-size: 1.2rem;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 5vh;
+      }
+      .card {
+        background-color: rgb(203, 209, 125);
+        display: block;
+        padding: 1%;
+      }
+      .btn, .bt2 {
+        color: #fff;
+        border: none;
+        outline: none;
+        padding: 7px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px,
+          rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+      }
+      .btn {
+        background-color: #00aa4d;
+      }
+      .bt2 {
+        background-color: #3b3b1f;
+      }
+      .config {
+        display: flex;
+        justify-content: center;
+        gap: 1vw;
+      }
+      select {
+        margin: 10px;
+        font-size: 1rem;
+        padding: 5px;
+        border-radius: 5px;
+      }
+      .label-button-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      @media screen and (max-width: 685px) {
+        .config {
+          flex-direction: column;
+          padding-left: 5%;
+          padding-right: 7%;
+        }
+        .card {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Braco Robotico</h2>
+    <div class="config">
+         <!-- Servo dois -->
+         <p class="card">
+          <span class="text-center">Dois</span><br />
+          <span id="rangeValue_dois" class="text-center">0º Graus</span><br />
+          <select id="positionServo_4" onchange="updateLabel('dois', this.value)">
+            <option value="0">0º</option>
+            <option value="15">15º</option>
+            <option value="30">30º</option>
+            <option value="45">45º</option>
+            <option value="90">90º</option>
+          </select>
+          <div class="label-button-group">
+            <button type="button" class="btn btn-dark" onclick="SubmitServo_4()">Enviar</button>
+            <span id="selectedValue_dois">0º</span>
+          </div>
+        </p>
+      <!-- Servo Base -->
+      <p class="card">
+        <span class="text-center">Servo Base</span><br />
+        <span id="rangeValue_base" class="text-center">0º Graus</span><br />
+        <select id="positionServo_1" onchange="updateLabel('base', this.value)">
+          <option value="0">0º</option>
+          <option value="45">45º</option>
+          <option value="90">90º</option>
+          <option value="135">135º</option>
+          <option value="180">180º</option>
+        </select>
+        <div class="label-button-group">
+          <button type="button" class="btn btn-dark" onclick="SubmitServo_1()">Enviar</button>
+          <span id="selectedValue_base">0º</span>
+        </div>
+      </p>
+
+      <!-- Servo Vertical -->
+      <p class="card">
+        <span class="text-center">Servo Vertical</span><br />
+        <span id="rangeValue_vertical" class="text-center">0º Graus</span><br />
+        <select id="positionServo_2" onchange="updateLabel('vertical', this.value)">
+          <option value="0">0º</option>
+          <option value="45">45º</option>
+          <option value="90">90º</option>
+          <option value="135">135º</option>
+          <option value="180">180º</option>
+        </select>
+        <div class="label-button-group">
+          <button type="button" class="btn btn-dark" onclick="SubmitServo_2()">Enviar</button>
+          <span id="selectedValue_vertical">0º</span>
+        </div>
+      </p>
+
+      <!-- Servo Horizontal -->
+      <p class="card">
+        <span class="text-center">Servo Horizontal</span><br />
+        <span id="rangeValue_horizontal" class="text-center">0º Graus</span><br />
+        <select id="positionServo_3" onchange="updateLabel('horizontal', this.value)">
+          <option value="0">0º</option>
+          <option value="45">45º</option>
+          <option value="90">90º</option>
+          <option value="135">135º</option>
+          <option value="180">180º</option>
+        </select>
+        <div class="label-button-group">
+          <button type="button" class="btn btn-dark" onclick="SubmitServo_3()">Enviar</button>
+          <span id="selectedValue_horizontal">0º</span>
+        </div>
+      </p>
+     
+    </div>
+
+    <script>
+      function updateLabel(servo, value) {
+        document.getElementById(`rangeValue_${servo}`).innerHTML = value + "º Graus";
+        document.getElementById(`selectedValue_${servo}`).innerText = value + "º";
+      }
+
+      function SubmitServo_1() {
+        var value = document.getElementById("positionServo_1").value;
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "/servo_base?value=" + value, true);
+        xhr.send();
+      }
+
+      function SubmitServo_2() {
+        var value = document.getElementById("positionServo_2").value;
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "/servo_vertical?value=" + value, true);
+        xhr.send();
+      }
+
+      function SubmitServo_3() {
+        var value = document.getElementById("positionServo_3").value;
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "/servo_horizontal?value=" + value, true);
+        xhr.send();
+      }
+      function SubmitServo_4() {
+        var value = document.getElementById("positionServo_4").value;
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "/dois?value=" + value, true);
+        xhr.send();
+      }
+    </script>
+  </body>
+</html>
